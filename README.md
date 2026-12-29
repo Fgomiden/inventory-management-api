@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Inventory Management API
 
 ![CI](https://github.com/Fgomiden/inventory-management-api/actions/workflows/ci.yml/badge.svg)
@@ -327,6 +326,3 @@ O `uv` roda sempre com o `uv.lock` congelado, então o CI testa exatamente as ve
 - [ ] Autenticação e autorização
 - [ ] Endpoint `GET /reports/low-inventory`
 - [ ] Métricas e dashboard (Prometheus e Grafana)
-=======
-![CI](https://github.com/Fgomiden/inventory-management-api/actions/workflows/ci.yml/badge.svg)
->>>>>>> bbd01271a2504e3012ecd21d006daf8e2ce72d69
