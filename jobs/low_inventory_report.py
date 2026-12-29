@@ -6,6 +6,7 @@ Uso:
 
 Códigos de saída: 0 = sucesso (com ou sem produtos em alerta), 1 = erro.
 """
+
 import argparse
 import csv
 import logging
@@ -92,7 +93,10 @@ def main(argv: list[str] | None = None) -> int:
         for r in rows:
             logger.info(
                 "sku=%s quantity=%s min=%s shortfall=%s",
-                r["sku"], r["quantity"], r["min_quantity"], r["shortfall"],
+                r["sku"],
+                r["quantity"],
+                r["min_quantity"],
+                r["shortfall"],
             )
     else:
         logger.info("no products at or below minimum inventory")
