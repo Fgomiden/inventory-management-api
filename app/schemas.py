@@ -13,6 +13,7 @@ class MovementType(StrEnum):
 
 # ---------- Products ----------
 
+
 class ProductBase(BaseModel):
     sku: str = Field(min_length=1, max_length=30)
     name: str = Field(min_length=1, max_length=120)
@@ -48,6 +49,7 @@ class ProductRead(ProductBase):
 
 # ---------- Inventory movements ----------
 
+
 class MovementCreate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -65,6 +67,7 @@ class MovementRead(BaseModel):
 
 
 # ---------- Reports ----------
+
 
 class LowInventoryRead(BaseModel):
     id: int

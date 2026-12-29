@@ -9,6 +9,7 @@ router = APIRouter(prefix="/inventory-movements", tags=["inventory-movements"])
 
 BALANCE_CONSTRAINT = "products_quantity_check"
 
+
 @router.post("", response_model=MovementRead, status_code=status.HTTP_201_CREATED)
 def create_movement(body: MovementCreate, conn: psycopg.Connection = Depends(get_conn)):
     try:
@@ -70,9 +71,7 @@ def list_movements(
 
 @router.get("/{movement_id}", response_model=MovementRead)
 def get_movement(movement_id: int, conn: psycopg.Connection = Depends(get_conn)):
-    row = conn.execute(
-        "SELECT * FROM inventory_movements WHERE id = %s", (movement_id,)
-    ).fetchone()
+    row = conn.execute("SELECT * FROM inventory_movements WHERE id = %s", (movement_id,)).fetchone()
     if row is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Movement not found")
     return row

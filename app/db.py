@@ -11,7 +11,7 @@ pool = ConnectionPool(
     settings.database_url,
     min_size=1,
     max_size=5,
-    open=False,                      # abre no startup da API, não no import
+    open=False,  # abre no startup da API, não no import
     kwargs={"row_factory": dict_row},  # linhas como dict
 )
 
