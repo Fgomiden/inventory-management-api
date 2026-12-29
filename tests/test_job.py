@@ -5,9 +5,9 @@ from jobs.low_inventory_report import fetch_low_inventory, main
 
 
 def test_fetch_low_inventory_returns_only_low_products_ordered_by_shortfall(db, make_product):
-    make_product(sku="A", min_quantity=5, quantity=2)    # falta 3
-    make_product(sku="B", min_quantity=10, quantity=0)   # falta 10
-    make_product(sku="C", min_quantity=5, quantity=50)   # saudável
+    make_product(sku="A", min_quantity=5, quantity=2)  # falta 3
+    make_product(sku="B", min_quantity=10, quantity=0)  # falta 10
+    make_product(sku="C", min_quantity=5, quantity=50)  # saudável
 
     rows = fetch_low_inventory(db)
 

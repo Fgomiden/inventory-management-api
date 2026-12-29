@@ -18,7 +18,9 @@ def _movement(db, product_id, type_, quantity):
 
 
 def _balance(db, product_id):
-    return db.execute("SELECT quantity FROM products WHERE id = %s", (product_id,)).fetchone()["quantity"]
+    return db.execute("SELECT quantity FROM products WHERE id = %s", (product_id,)).fetchone()[
+        "quantity"
+    ]
 
 
 def test_duplicate_sku_is_rejected(make_product):
